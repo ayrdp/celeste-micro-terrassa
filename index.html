@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Celeste Micropigmentación · Cejas, labios y ojos en Terrassa</title>
+<meta name="description" content="Micropigmentación con criterio, calma y honestidad. Cejas, labios y eyeliner en Carrer d'Arquimedes 74, Terrassa. Primera visita gratis. 5,0 en Google con 281 reseñas.">
+<meta name="theme-color" content="#f9fafa">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Celeste Micropigmentación">
+<meta property="og:title" content="Celeste Micropigmentación · Terrassa">
+<meta property="og:description" content="Elige cejas, labios u ojos y mira qué día toca cada paso y cuánto cuesta de verdad.">
+<meta property="og:image" content="https://ayrdp.github.io/celeste-micro-terrassa/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ayrdp.github.io/celeste-micro-terrassa/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/switzer-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/r4/portada-m.webp" media="(max-width:900px)">
+<link rel="preload" as="image" href="img/r4/portada.webp" media="(min-width:901px)">
+<style>
+@font-face{font-family:Switzer;src:url(fonts/switzer-300.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Switzer;src:url(fonts/switzer-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Switzer;src:url(fonts/switzer-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  /* Color: papel de cabina, tinta del pigmento y el turquesa de su neón, que solo dibuja */
+  --bg:oklch(98.6% 0.002 210);
+  --bg-2:oklch(94.8% 0.004 210);
+  --ink:oklch(19% 0.008 230);
+  --ink-2:oklch(42% 0.008 230);
+  --line:oklch(19% 0.008 230 / .16);
+  --line-2:oklch(19% 0.008 230 / .4);
+  --draw:oklch(60% 0.13 190);
+  --accent:oklch(45% 0.085 194);
+  --halo:oklch(98.6% 0.002 210 / .92);
+  --sans:Switzer, "Helvetica Neue", Arial, sans-serif;
+  /* Escala: 6 tamaños */
+  --f-num:clamp(80px, 13vw, 190px); --f-h1:clamp(40px, 5.6vw, 84px);
+  --f-h3:clamp(26px, 2.5vw, 36px); --f-ask:clamp(32px, 3.7vw, 54px); --f-lead:clamp(20px, 1.7vw, 24px);
+  --f-body:18px; --f-small:15px;
+  /* Espacios */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:44px; --s-7:64px;
+  --gap-block:clamp(40px, 5vw, 72px); --gap-big:clamp(72px, 9vw, 136px);
+  --pad-sec:clamp(96px, 12vw, 176px); --gutter:clamp(20px, 3.4vw, 56px);
+  --head-h:64px; --btn-h:48px; --map-min:360px; --tap:44px; --r-btn:2px; --hair:1px;
+  --ruler-h:76px; --tick:10px; --tick-mid:16px; --tick-big:24px;
+  /* Movimiento: una curva y tres duraciones */
+  --ease:cubic-bezier(.22,.85,.3,1); --t:.46s; --t-fast:.22s; --t-draw:1.1s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + var(--ruler-h))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--f-body)/1.5 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure,blockquote,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+button,select{font:inherit;color:inherit}
+p,small,cite{text-wrap:pretty}
+.wrap{padding-inline:var(--gutter)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s-5)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.d{font-variant-numeric:tabular-nums lining-nums}
+
+/* Trazo: el mismo lenguaje del mapeo en todas las fotos */
+.plate{position:relative;overflow:hidden;background:var(--bg-2)}
+.plate img{width:100%;height:100%;object-fit:cover}
+.plate svg{position:absolute;inset:0;width:100%;height:100%}
+.tr line,.tr path,.tr polyline{fill:none;stroke:var(--draw);stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.tr .g{stroke-dasharray:4 6}
+.tr circle{fill:var(--bg);stroke:var(--draw);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.tr text{fill:var(--ink);font-family:var(--sans);font-weight:500;paint-order:stroke;stroke:var(--halo);stroke-width:.32em;stroke-linejoin:round}
+.js .tr .s{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset var(--t-draw) var(--ease)}
+.js .tr .g,.js .tr circle,.js .tr text{opacity:0;transition:opacity var(--t) var(--ease)}
+.js .tr.drawn .s{stroke-dashoffset:0}
+.js .tr.drawn .g,.js .tr.drawn circle,.js .tr.drawn text{opacity:1}
+.js .tr.drawn text{transition-delay:.5s}
+.tr .h,.tr .dx{stroke-width:.8}
+.tr .dx{stroke-dasharray:2 4}
+.tr .dm{stroke-width:1}
+.tr .k{fill:var(--bg);stroke:var(--draw);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.tr .hd{stroke-width:1}
+.js .tr .h,.js .tr .hd,.js .tr .k,.js .tr .dm,.js .tr .dx{opacity:0;transition:opacity var(--t) var(--ease) 1s}
+.js .tr.drawn .h,.js .tr.drawn .hd,.js .tr.drawn .k,.js .tr.drawn .dm,.js .tr.drawn .dx{opacity:1}
+
+
+/* Cabecera */
+.top{position:sticky;top:0;z-index:20;height:var(--head-h);display:flex;justify-content:space-between;align-items:center;gap:var(--s-5);padding:0 var(--gutter);font-size:var(--f-small);background:var(--bg);border-bottom:var(--hair) solid transparent;transition:border-color var(--t) var(--ease)}
+.top.stuck{border-bottom-color:var(--line)}
+.top nav{display:flex;gap:var(--s-5)}
+.top .right{display:flex;align-items:center;gap:var(--s-5)}
+.top a{text-decoration:none;position:relative;display:inline-flex;align-items:center;min-height:var(--tap)}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:var(--s-3);height:var(--hair);background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform var(--t) var(--ease)}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.brand{font-weight:500;font-size:var(--f-body);letter-spacing:-.01em;white-space:nowrap}
+
+/* Botón con texto que rueda */
+.btn{display:inline-flex;align-items:center;height:var(--btn-h);padding:0 var(--s-5);border-radius:var(--r-btn);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:var(--f-small);white-space:nowrap;border:0;cursor:pointer;transition:transform var(--t-fast) var(--ease)}
+.top .btn{height:var(--tap);padding:0 var(--s-4)}
+.btn:active{transform:scale(.97)}
+.roll{display:inline-block;height:1.3em;overflow:hidden;line-height:1.3}
+.roll span{display:block;transition:transform var(--t-fast) var(--ease)}
+@media (hover:hover) and (pointer:fine){.btn:hover .roll span{transform:translateY(-100%)}}
+.link{font-size:var(--f-small);text-underline-offset:4px;text-decoration-thickness:var(--hair);display:inline-block;padding-block:var(--s-3)}
+.link:hover{color:var(--accent)}
+
+/* Portada: sus cejas con el mapeo, y el cajetín de la hoja */
+.map .pic{height:min(56vh, 40vw);min-height:var(--map-min)}
+.map .m-svg{display:none}
+.map picture{display:block;height:100%}
+.map text{font-size:22px}
+.sheet{border-bottom:var(--hair) solid var(--ink)}
+.sheet .name{grid-column:1/8;padding:var(--s-5) 0 var(--s-6);font-weight:300;font-size:var(--f-num);line-height:.84;letter-spacing:-.065em;margin-left:-.05em}
+.sheet .name span{display:block;font-size:var(--f-h3);letter-spacing:-.02em;line-height:1.2;margin:var(--s-4) 0 0 .1em}
+.cart{grid-column:8/13;display:grid;grid-template-columns:1fr 1fr;border-left:var(--hair) solid var(--ink)}
+.cart>*{padding:var(--s-4) var(--s-4) var(--s-5);border-bottom:var(--hair) solid var(--line);font-size:var(--f-body);line-height:1.35}
+.cart>*:nth-child(even){border-right:var(--hair) solid var(--line)}
+.cart>*:nth-last-child(-n+2){border-bottom:0}
+.cart .firma{grid-column:1/3;font-size:var(--f-lead);letter-spacing:-.01em;border-right:0}
+.cart a{text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+
+/* El calendario de tu micro (función) */
+.plan{padding-top:var(--gap-block);align-items:start}
+.ask{grid-column:1/7;position:sticky;top:calc(var(--head-h) + var(--s-6));font-weight:300;font-size:var(--f-ask);line-height:1.3;letter-spacing:-.035em;max-width:11em}
+.pick{position:relative;display:inline-block}
+.pick select{appearance:none;-webkit-appearance:none;background:transparent;border:0;border-bottom:var(--hair) solid currentColor;border-radius:0;padding:0 var(--s-5) 0 0;min-height:var(--tap);font:inherit;letter-spacing:inherit;color:var(--accent);cursor:pointer;line-height:1.15}
+.pick::after{content:"";position:absolute;right:var(--s-1);top:50%;width:var(--s-2);height:var(--s-2);border-right:1.5px solid var(--accent);border-bottom:1.5px solid var(--accent);transform:translateY(-75%) rotate(45deg);pointer-events:none}
+.plan-out{grid-column:7/13}
+.steps li{display:grid;grid-template-columns:6.4em 1fr auto;gap:var(--s-4);align-items:baseline;padding:var(--s-3) 0;border-bottom:var(--hair) solid var(--line)}
+.steps li:first-child{border-top:var(--hair) solid var(--ink)}
+.steps .d{white-space:nowrap}
+.steps .w{display:flex;flex-direction:column}
+.steps .w b{font-weight:500}
+.steps .w small{font-size:var(--f-small)}
+.steps .p{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.steps .flash{animation:flash var(--t-fast) var(--ease) both}
+@keyframes flash{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:none}}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:var(--s-4) 0 var(--s-1)}
+.total strong{font-weight:300;font-size:var(--f-h3);letter-spacing:-.03em}
+.acts{display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap;margin-top:var(--s-4)}
+.note{margin-top:var(--s-3);font-size:var(--f-small);color:var(--ink-2)}
+
+/* Calendario: una regla de días */
+.cal{padding-top:var(--pad-sec)}
+.h2{font-weight:300;font-size:var(--f-h1);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.cal-head{align-items:end}
+.cal-head .h2{grid-column:1/8}
+.cal-head p{grid-column:8/12;font-size:var(--f-lead);line-height:1.35;letter-spacing:-.01em}
+.ruler{position:sticky;top:var(--head-h);z-index:10;margin-top:var(--gap-block);height:var(--ruler-h);background:var(--bg);border-bottom:var(--hair) solid var(--ink)}
+.ruler svg{position:absolute;left:var(--gutter);right:var(--gutter);bottom:0;width:calc(100% - 2 * var(--gutter));height:var(--tick-big)}
+.ruler line{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke}
+.ruler .k{stroke:var(--line-2)}
+.r-lab.under{opacity:0}
+.r-in{position:absolute;left:var(--gutter);right:var(--gutter);top:0;bottom:0}
+.r-lab{position:absolute;bottom:calc(var(--tick-big) + var(--s-1));transform:translateX(-50%);font-size:var(--f-small);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
+.r-lab.stopl{color:var(--ink);font-weight:500}
+.cursor{position:absolute;top:var(--s-2);bottom:0;left:0;width:0;transform:translateX(var(--x,0px))}
+.cursor::before{content:"";position:absolute;left:-1px;top:var(--s-5);bottom:0;width:2px;background:var(--draw)}
+.cursor span{position:absolute;top:0;left:var(--s-2);font-size:var(--f-small);font-weight:500;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cursor.flip span{left:auto;right:var(--s-2)}
+
+.stops{padding-top:var(--gap-big)}
+.stop{align-items:start}
+.stop+.stop{margin-top:var(--gap-big)}
+.stop h3{font-weight:300;font-size:var(--f-h3);line-height:1.12;letter-spacing:-.03em}
+.stop h3 em{font-style:normal;color:var(--accent)}
+.stop p{margin-top:var(--s-4);max-width:46ch}
+.stop .price{margin-top:var(--s-4);padding-top:var(--s-3);border-top:var(--hair) solid var(--ink);display:flex;justify-content:space-between;gap:var(--s-4);max-width:46ch;font-variant-numeric:tabular-nums}
+/* Antes */
+.st-a .plate{grid-column:1/8;aspect-ratio:1620/1202}
+.st-a .txt{grid-column:9/13}
+.st-a .hig{grid-column:3/12;margin-top:var(--gap-block);font-weight:300;font-size:var(--f-h3);line-height:1.25;letter-spacing:-.025em}
+.st-a .hig b{font-weight:500}
+/* Día 0 */
+.st-0 .txt{grid-column:1/6;grid-row:1;align-self:end}
+.st-0 .plate{grid-column:7/13;grid-row:1;aspect-ratio:4/5}
+.st-0 .plate img{object-position:50% 30%}
+/* Día 30 */
+.st-30 .plate.big{grid-column:1/8;aspect-ratio:1}
+.st-30 .side{grid-column:9/13}
+.st-30 .plate.small{margin-top:var(--gap-block);aspect-ratio:4/5;width:72%}
+/* Día 365 */
+.st-365 .fade{grid-column:1/8}
+.st-365 .txt{grid-column:9/13}
+.fade svg{width:100%;height:auto;overflow:visible}
+.fade .h{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;fill:none}
+.fade .ax{stroke:var(--line-2);stroke-dasharray:4 6;fill:none;vector-effect:non-scaling-stroke}
+.fade text{fill:var(--ink);font:500 15px var(--sans)}
+.fade .ret{fill:none;stroke:var(--draw);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.mant{margin-top:var(--s-5);border-top:var(--hair) solid var(--ink)}
+.mant li{display:flex;justify-content:space-between;padding:var(--s-3) 0;border-bottom:var(--hair) solid var(--line);font-variant-numeric:tabular-nums}
+
+/* Carta: una lámina por zona, cada tratamiento sobre su dibujo */
+.carta{padding-top:var(--pad-sec)}
+.carta-head{align-items:end}
+.carta-head .h2{grid-column:1/8}
+.carta-head p{grid-column:8/13;font-size:var(--f-small)}
+.plates{margin-top:var(--gap-block);align-items:start;row-gap:var(--gap-block)}
+.lam{grid-column:span 4}
+.lam:nth-child(2){margin-top:var(--gap-big)}
+.lam:nth-child(3){margin-top:calc(var(--gap-big) / 2)}
+.lam .plate{aspect-ratio:4/5}
+.lam h3{margin-top:var(--s-4);padding-bottom:var(--s-3);border-bottom:var(--hair) solid var(--ink);font-weight:300;font-size:var(--f-h3);letter-spacing:-.03em;display:flex;justify-content:space-between;align-items:baseline}
+.lam h3 small{font-size:var(--f-small);letter-spacing:0;font-weight:400}
+.row{width:100%;display:grid;grid-template-columns:1fr auto;column-gap:var(--s-4);align-items:baseline;padding:var(--s-3) 0;min-height:var(--tap);background:none;border:0;border-bottom:var(--hair) solid var(--line);text-align:left;cursor:pointer;transition:color var(--t-fast) var(--ease)}
+.row .n{transition:transform var(--t-fast) var(--ease)}
+.row .n i{font-style:normal;color:var(--ink-2);font-size:var(--f-small);margin-left:var(--s-2);white-space:nowrap}
+.row .pr{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row:active .n{transform:translateX(var(--s-1))}
+@media (hover:hover) and (pointer:fine){.row:hover{color:var(--accent)}.row:hover .n{transform:translateX(var(--s-2))}}
+.lam-x{grid-column:1/13}
+.lam-x .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-5)}
+.lam-x .row{cursor:default}
+@media (hover:hover) and (pointer:fine){.lam-x .row:hover{color:inherit}.lam-x .row:hover .n{transform:none}}
+
+/* Reseñas: corrido, como se leen en Google */
+.voices{padding-top:var(--pad-sec);align-items:start}
+.voices .plate{grid-column:1/6;aspect-ratio:1600/1067;margin-top:var(--s-3)}
+.voices-txt{grid-column:7/13}
+.voices-txt h2{font-weight:500;font-size:var(--f-body);display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;padding-bottom:var(--s-3);border-bottom:var(--hair) solid var(--ink)}
+.voices-txt h2 a{font-weight:400}
+.run{margin-top:var(--s-5);font-weight:300;font-size:var(--f-h3);line-height:1.28;letter-spacing:-.025em;text-wrap:pretty}
+.run b{font-weight:500;color:var(--accent);letter-spacing:-.015em}
+.run q{quotes:none}
+
+/* Visita */
+.visit{padding:var(--pad-sec) var(--gutter) var(--gap-big)}
+.visit-head{align-items:end}
+.addr{grid-column:1/9;font-weight:300;font-size:var(--f-num);line-height:.86;letter-spacing:-.065em;margin-left:-.05em}
+.hours{grid-column:9/13}
+@media (max-width:1320px){.addr{grid-column:1/8}.hours{grid-column:8/13}}
+.hours li span{white-space:nowrap}
+.hours li{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-5);padding:var(--s-3) 0;border-bottom:var(--hair) solid var(--line);font-variant-numeric:tabular-nums;font-size:var(--f-small)}
+.hours li:first-child{border-top:var(--hair) solid var(--ink)}
+.hours li span+span{text-align:right}
+.hours li.today{color:var(--accent);font-weight:500}
+.visit-grid{margin-top:var(--gap-block);align-items:start}
+.visit .plate{grid-column:1/8;aspect-ratio:16/7}
+.visit-info{grid-column:9/13}
+.visit-info .btn{margin-top:var(--s-5)}
+.visit-info .links{display:flex;gap:var(--s-5);margin-top:var(--s-2)}
+.foot{padding:var(--s-5) var(--gutter) calc(var(--s-5) + env(safe-area-inset-bottom));border-top:var(--hair) solid var(--ink);display:flex;justify-content:space-between;gap:var(--s-4);flex-wrap:wrap;font-size:var(--f-small)}
+
+@media (max-width:900px){
+  :root{--f-body:17px;--f-num:22vw;--ruler-h:64px}
+  .grid{display:block}
+  .top nav,.d-only,.top .d-only{display:none}
+  .ask{position:static;top:auto}
+  .brand-long{display:none}
+  .top{position:static}
+  html{scroll-padding-top:var(--ruler-h)}
+  .map .pic{height:auto;min-height:0;aspect-ratio:11/12}
+  .map .d-svg{display:none}
+  .map .m-svg{display:block}
+  .map .m-svg text{font-size:40px}
+  .sheet .name{padding-bottom:var(--s-5)}
+  .cart{border-left:0;border-top:var(--hair) solid var(--ink)}
+  .cart>*{padding:var(--s-3) var(--s-3) var(--s-4) 0}
+  .cart>*:nth-child(odd){padding-left:var(--s-3)}
+  .cart .firma{padding-left:0}
+  .plan-out{margin-top:var(--s-5)}
+  .steps li{grid-template-columns:5.6em 1fr;gap:0 var(--s-3)}
+  .steps .p{grid-column:2;text-align:left;font-weight:500}
+  .cal-head p{margin-top:var(--s-4)}
+  .ruler{top:0}
+  .r-lab.minor,.r-lab.m-hide{display:none}
+  .fade text{font-size:30px}
+  .stop>*+*{margin-top:var(--s-5)}
+  .st-0 .plate{aspect-ratio:4/3}
+  .st-a .hig{margin-top:var(--s-6)}
+  .st-30 .plate.small{width:62%;margin-left:auto;margin-top:var(--s-5)}
+  .st-365 .txt{margin-top:var(--s-5)}
+  .carta-head p{margin-top:var(--s-3)}
+  .lam+.lam,.lam-x{margin-top:var(--gap-block)}
+  .lam:nth-child(2),.lam:nth-child(3){margin-top:var(--gap-block)}
+
+  .lam-x .rows{display:block}
+  .voices .plate{margin-top:var(--s-5)}
+  .voices-txt{margin-top:0}
+  .voices{display:flex;flex-direction:column-reverse}
+  .hours,.visit-info{margin-top:var(--s-5)}
+  .addr{font-size:17vw}
+  .visit .plate{aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body class="no-js">
+
+<header class="top">
+  <a class="brand" href="./">Celeste<span class="brand-long">&nbsp;Micropigmentación</span></a>
+  <nav aria-label="Secciones">
+    <a href="#calendario">Calendario</a>
+    <a href="#carta">Carta</a>
+    <a href="#visita">Visita</a>
+  </nav>
+  <div class="right">
+    <a class="link d-only" href="tel:+34632893819">632 89 38 19</a>
+    <a class="btn" href="https://wa.me/34632893819?text=Hola%20Celeste%2C%20quiero%20pedir%20la%20valoraci%C3%B3n%20gratuita." target="_blank" rel="noopener"><span class="roll"><span>Pedir valoración</span><span aria-hidden="true">Pedir valoración</span></span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <figure class="map">
+    <div class="plate pic">
+    <picture><source media="(max-width:900px)" srcset="img/r4/portada-m.webp" width="1100" height="1200"><img src="img/r4/portada.webp" width="2400" height="1043" alt="Cejas pelo a pelo de una clienta de Celeste, ya curadas, con las líneas del diseño encima: inicio, arco y cola" fetchpriority="high"></picture>
+    <svg class="tr d-svg" viewBox="0 0 2070 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line class="g" x1="0" y1="272" x2="2070" y2="272"/>
+      <line class="g" x1="0" y1="450" x2="2070" y2="450"/>
+      <line class="g" x1="1159" y1="0" x2="1159" y2="900"/>
+      <line class="s" pathLength="1" x1="900" y1="120" x2="900" y2="660"/>
+      <line class="s" pathLength="1" x1="1418" y1="120" x2="1418" y2="660" style="transition-delay:.08s"/>
+      <line class="s" pathLength="1" x1="375" y1="120" x2="375" y2="660" style="transition-delay:.2s"/>
+      <line class="s" pathLength="1" x1="1890" y1="120" x2="1890" y2="660" style="transition-delay:.28s"/>
+      <line class="s" pathLength="1" x1="1080" y1="900" x2="15" y2="428" style="transition-delay:.42s"/>
+      <line class="s" pathLength="1" x1="1238" y1="900" x2="2058" y2="360" style="transition-delay:.5s"/>
+      <circle cx="900" cy="450" r="7"/><circle cx="375" cy="272" r="7"/><circle cx="15" cy="428" r="7"/>
+      <circle cx="1418" cy="450" r="7"/><circle cx="1890" cy="272" r="7"/><circle cx="2058" cy="360" r="7"/>
+          <path class="s" pathLength="1" d="M269 279 C261 279 249 280 238 281 C227 281 216 282 205 284 C194 286 183 288 172 292 C161 296 150 302 140 307 C130 313 122 318 112 325 C102 332 92 339 82 347 C72 355 61 365 53 374 C44 384 35 393 29 403 C22 413 12 429 14 434 C15 439 29 438 39 435 C49 432 61 422 72 417 C83 412 94 411 104 407 C114 403 123 397 133 395 C143 393 155 394 166 392 C177 391 188 388 199 387 C210 386 221 384 232 384 C243 384 254 386 265 387 C276 388 287 390 298 391 C309 393 320 394 331 396 C342 398 353 399 364 401 C375 404 385 409 395 411 C405 413 416 411 426 413 C437 414 448 418 459 421 C470 424 481 425 492 428 C503 432 514 437 525 442 C536 446 547 449 558 452 C569 456 580 457 591 460 C602 463 614 467 624 470 C634 473 642 478 652 479 C662 480 674 479 685 479 C696 479 707 479 718 479 C729 479 740 479 751 479 C762 479 773 479 784 479 C795 479 806 479 817 479 C828 479 839 479 850 479 C861 479 874 481 881 478 C888 474 887 462 891 459 C895 456 903 467 905 462 C906 457 904 437 901 429 C898 421 893 419 887 414 C881 409 873 401 865 398 C858 394 850 397 842 393 C833 390 821 380 813 377 C805 374 799 377 791 374 C783 372 772 365 764 362 C757 359 755 359 747 356 C739 353 726 349 716 344 C705 339 693 330 683 327 C673 324 667 328 657 327 C647 325 635 320 624 319 C614 317 604 320 594 318 C584 317 574 312 564 309 C554 307 542 304 531 301 C520 299 509 297 498 295 C487 293 475 289 465 289 C455 288 448 295 439 295 C430 294 419 287 408 285 C397 283 386 286 376 285 C365 284 356 281 347 280 C337 279 328 278 318 278 C308 278 293 280 285 280 C277 281 276 279 269 279Z" style="transition-delay:0.60s"/>
+          <rect class="k" x="897" y="454" width="16" height="16"/>
+          <rect class="k" x="6" y="426" width="16" height="16"/>
+          <line class="h" x1="503" y1="289" x2="427" y2="288"/>
+          <circle class="hd" cx="503" cy="289" r="3.5"/><circle class="hd" cx="427" cy="288" r="3.5"/>
+          <rect class="k" x="457" y="281" width="16" height="16"/>
+          <path class="s" pathLength="1" d="M1924 260 C1918 261 1908 264 1900 265 C1891 265 1882 263 1874 264 C1866 265 1859 269 1851 271 C1843 273 1834 273 1825 274 C1816 275 1808 276 1799 278 C1790 279 1782 282 1773 283 C1764 285 1756 286 1747 286 C1739 286 1731 283 1723 284 C1715 284 1706 286 1697 287 C1688 288 1680 289 1671 291 C1662 293 1654 296 1645 299 C1636 302 1627 308 1620 308 C1613 308 1612 297 1606 297 C1599 297 1589 305 1581 310 C1573 314 1564 320 1555 324 C1547 329 1538 336 1530 339 C1522 341 1515 337 1508 338 C1501 340 1495 344 1489 348 C1484 352 1480 359 1475 363 C1469 367 1462 370 1457 371 C1452 371 1448 370 1444 367 C1441 365 1439 353 1436 356 C1434 358 1431 372 1428 380 C1426 389 1422 397 1420 406 C1419 415 1417 424 1417 432 C1417 440 1418 447 1420 453 C1422 459 1427 466 1431 470 C1435 474 1437 477 1443 479 C1449 481 1460 479 1469 479 C1478 479 1486 479 1495 479 C1504 479 1513 481 1521 479 C1529 477 1534 472 1542 469 C1550 466 1560 464 1568 464 C1576 464 1585 468 1591 468 C1598 468 1598 465 1605 462 C1612 460 1622 453 1631 451 C1640 448 1648 447 1656 446 C1665 445 1672 445 1680 444 C1688 443 1697 440 1706 438 C1715 435 1723 432 1732 429 C1741 427 1749 424 1758 422 C1767 420 1775 419 1784 417 C1793 415 1802 413 1810 410 C1818 408 1827 403 1835 400 C1844 398 1852 397 1861 395 C1870 393 1878 389 1887 387 C1896 385 1904 383 1913 380 C1922 378 1930 375 1939 373 C1948 370 1957 369 1965 367 C1973 365 1981 362 1989 361 C1997 360 2006 360 2015 362 C2024 363 2032 366 2041 368 C2050 371 2061 380 2066 377 C2071 375 2069 363 2069 355 C2069 347 2070 337 2069 329 C2068 321 2070 312 2065 306 C2061 299 2049 297 2041 291 C2033 285 2025 274 2017 270 C2009 266 2000 266 1991 265 C1982 264 1974 263 1965 262 C1956 261 1946 260 1939 260 C1932 259 1931 259 1924 260Z" style="transition-delay:0.70s"/>
+          <rect class="k" x="2057" y="298" width="16" height="16"/>
+          <rect class="k" x="1412" y="445" width="16" height="16"/>
+          <line class="h" x1="1553" y1="469" x2="1630" y2="467"/>
+          <circle class="hd" cx="1553" cy="469" r="3.5"/><circle class="hd" cx="1630" cy="467" r="3.5"/>
+          <rect class="k" x="1583" y="460" width="16" height="16"/>
+          <line class="h" x1="1644" y1="295" x2="1567" y2="299"/>
+          <circle class="hd" cx="1644" cy="295" r="3.5"/><circle class="hd" cx="1567" cy="299" r="3.5"/>
+          <rect class="k" x="1598" y="289" width="16" height="16"/>
+    </svg>
+    <svg class="tr m-svg" viewBox="0 0 1100 1200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <line class="g" x1="0" y1="290" x2="1100" y2="290"/>
+      <line class="g" x1="0" y1="430" x2="1100" y2="430"/>
+      <line class="s" pathLength="1" x1="840" y1="120" x2="840" y2="900"/>
+      <line class="s" pathLength="1" x1="400" y1="120" x2="400" y2="900" style="transition-delay:.12s"/>
+      <line class="s" pathLength="1" x1="1060" y1="1200" x2="8" y2="390" style="transition-delay:.3s"/>
+      <circle cx="840" cy="430" r="10"/><circle cx="400" cy="290" r="10"/><circle cx="8" cy="390" r="10"/>
+          <path class="s" pathLength="1" d="M208 279 C197 279 186 280 175 281 C164 282 152 282 141 284 C130 286 118 288 107 292 C96 296 85 301 75 307 C65 313 55 320 45 328 C35 336 22 344 14 353 C7 362 2 370 0 380 C-2 390 -4 408 1 413 C6 418 18 414 28 412 C38 410 50 406 60 403 C71 400 79 396 89 394 C99 392 112 390 123 388 C134 387 144 387 155 386 C166 386 178 384 189 385 C200 386 212 389 223 390 C234 391 246 392 257 394 C268 395 280 397 291 400 C302 402 312 406 323 408 C334 410 345 408 356 410 C367 412 378 417 389 420 C400 423 411 423 422 426 C433 429 445 435 456 439 C467 444 479 448 490 451 C501 453 513 454 524 457 C535 460 547 465 558 469 C569 472 581 474 592 476 C603 478 615 478 626 479 C637 481 648 483 659 485 C670 488 680 492 691 494 C702 497 714 498 725 500 C736 503 748 506 759 508 C770 509 781 511 791 510 C801 508 814 505 819 499 C825 494 821 482 824 477 C826 471 831 465 834 465 C837 464 843 478 845 474 C846 469 845 451 843 440 C842 429 841 414 836 408 C831 402 823 408 816 405 C808 402 801 393 794 391 C786 388 777 392 768 389 C759 385 748 371 740 367 C731 363 723 365 716 365 C708 366 698 370 693 367 C689 365 695 356 689 352 C682 348 667 348 656 344 C645 339 633 330 623 327 C613 324 606 327 596 326 C586 324 573 319 562 317 C551 316 541 318 530 317 C519 315 509 311 498 308 C487 305 475 302 464 300 C453 297 441 295 430 293 C419 291 406 287 396 287 C386 287 378 293 368 293 C358 292 346 286 335 285 C324 284 312 285 302 285 C292 284 283 282 273 281 C263 280 252 280 241 280 C230 280 219 279 208 279Z" style="transition-delay:0.60s"/>
+          <rect class="k" x="831" y="460" width="28" height="28"/>
+          <rect class="k" x="-14" y="366" width="28" height="28"/>
+          <line class="h" x1="-43" y1="362" x2="45" y2="464"/>
+          <circle class="hd" cx="-43" cy="362" r="6.2"/><circle class="hd" cx="45" cy="464" r="6.2"/>
+          <rect class="k" x="-13" y="399" width="28" height="28"/>
+          <line class="h" x1="463" y1="288" x2="329" y2="287"/>
+          <circle class="hd" cx="463" cy="288" r="6.2"/><circle class="hd" cx="329" cy="287" r="6.2"/>
+          <rect class="k" x="382" y="273" width="28" height="28"/>
+    </svg>
+    </div>
+  </figure>
+
+  <div class="grid sheet wrap">
+    <h1 class="name" id="h1">Celeste <span>Micropigmentación en Terrassa</span></h1>
+    <div class="cart">
+      <p class="firma">Con criterio, calma y honestidad: primero se dibuja en tu cara, luego se pigmenta</p>
+      <p>Cejas, labios y ojos</p>
+      <p>Arquímedes 74, Terrassa</p>
+      <p><a href="https://maps.app.goo.gl/?q=Celeste+Micropigmentaci%C3%B3n+Terrassa" target="_blank" rel="noopener">5,0 en Google, 281&nbsp;reseñas</a></p>
+      <p>Primera visita gratis, 20&nbsp;minutos</p>
+    </div>
+  </div>
+
+  <form class="grid plan wrap" id="planner" aria-label="El calendario de tu micro" onsubmit="return false">
+    <p class="ask">Quiero
+      <span class="pick"><label class="sr" for="zona">Tratamiento</label><select id="zona"></select></span>
+      y empezar
+      <span class="pick"><label class="sr" for="cuando">Cuándo</label><select id="cuando">
+        <option value="0">esta semana</option>
+        <option value="1">la semana que viene</option>
+        <option value="jan">en enero</option>
+      </select></span>
+    </p>
+    <div class="plan-out">
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+      <div class="total"><span>Primer año</span><strong class="d" id="total">300 €</strong></div>
+      <div class="acts">
+        <a class="btn" id="wa" href="https://wa.me/34632893819" target="_blank" rel="noopener"><span class="roll"><span>Pedir la valoración por WhatsApp</span><span aria-hidden="true">Pedir la valoración por WhatsApp</span></span></a>
+        <a class="link" href="https://link.booksy.com/MicropigmentacionbyCeleste" target="_blank" rel="noopener">o en Booksy</a>
+      </div>
+      <p class="note">Fechas orientativas, las confirma Celeste en la valoración. Precios de su Booksy</p>
+    </div>
+  </form>
+</section>
+
+<section class="cal" id="calendario" aria-labelledby="cal-h">
+  <div class="grid cal-head wrap">
+    <h2 class="h2" id="cal-h">Una micro son cuatro citas</h2>
+    <p>Lo que pasa antes, el día de la sesión y después, con lo que cuesta cada paso</p>
+  </div>
+
+  <div class="ruler" aria-hidden="true">
+    <svg id="ticks" preserveAspectRatio="none"></svg>
+    <div class="r-in" id="rlabels">
+      <div class="cursor" id="cursor"><span id="cur-t">antes</span></div>
+    </div>
+  </div>
+
+  <div class="stops wrap">
+    <article class="grid stop st-a" data-day="-7" data-label="antes">
+      <div class="plate">
+        <img src="img/r4/valoracion.webp" width="1600" height="1187" alt="Celeste enseña un diseño en la tablet a una clienta, en la recepción del estudio" loading="lazy">
+      </div>
+      <div class="txt">
+        <h3><em>Antes</em> · Valoración</h3>
+        <p>Te sientas con Celeste en la recepción, te mira la piel y las facciones y te dibuja el diseño. Te dice qué técnica te va mejor, cuánto cuesta y cuándo tendrías que volver</p>
+        <div class="price"><span>20 minutos</span><span>gratis</span></div>
+      </div>
+      <p class="hig"><b>Lo que no se ve.</b> En el estudio revisamos con detalle los productos y pigmentos, comprobamos fechas y condiciones de conservación, y aplicamos la limpieza y los protocolos que exige sanidad antes de recibir a cada clienta. <b>Celeste</b></p>
+    </article>
+
+    <article class="grid stop st-0" data-day="0" data-label="día 0">
+      <div class="txt">
+        <h3><em>Día 0</em> · La sesión</h3>
+        <p>El diseño ya está decidido: primero se dibuja y luego se pigmenta. Microblading, efecto polvo o pelo a pelo en cejas, color en labios, eyeliner fino o difuminado. El color de ese día todavía no es el final, el de verdad se ve con la piel curada</p>
+        <div class="price"><span>De 1 h 30 a 3 h</span><span>desde 200 €</span></div>
+      </div>
+      <div class="plate">
+        <img src="img/r4/sesion.webp" width="1240" height="1422" alt="Diseño de cejas con guantes y bastoncillo (foto de muestra)" loading="lazy">
+      </div>
+    </article>
+
+    <article class="grid stop st-30" data-day="30" data-label="día 30">
+      <div class="plate big">
+        <img src="img/r4/curadas.webp" width="1400" height="1400" alt="Cejas curadas con técnica pelo a pelo" loading="lazy">
+      </div>
+      <div class="side">
+        <h3><em>Día 30</em> · Retoque</h3>
+        <p>Con la piel curada se comprueba el dibujo punto por punto y se repasa lo que haga falta. Cejas y eyeliner, al mes. Labios, a los dos meses</p>
+        <div class="price"><span>Cejas y eyeliner</span><span>50 €</span></div>
+        <div class="price"><span>Labios, a los 2 meses</span><span>50 € o 70 €</span></div>
+        <div class="plate small">
+          <img src="img/r4/perfil.webp" width="1200" height="1500" alt="Ceja y mirada de perfil, sin maquillar, después del tratamiento" loading="lazy">
+        </div>
+      </div>
+    </article>
+
+    <article class="grid stop st-365" data-day="365" data-label="día 365">
+      <figure class="fade" aria-hidden="true">
+        <svg viewBox="0 0 720 320" id="fade">
+          <line class="ax" x1="0" y1="200" x2="720" y2="200"/>
+          <g id="b30"></g><g id="b365" transform="translate(370 0)" opacity=".34"></g>
+          <path class="ret" d="M560 236 C520 300 200 300 170 240"/>
+          <path class="ret" d="M170 240 l-3 16 M170 240 l15 7"/>
+          <text x="30" y="70">día 30</text>
+          <text x="400" y="70">día 365</text>
+          <text x="300" y="316">mantenimiento</text>
+        </svg>
+      </figure>
+      <div class="txt">
+        <h3><em>Día 365</em> · Mantenimiento</h3>
+        <p>Con el tiempo el color se atenúa, y eso es parte de que quede natural. Una vez al año se recuperan el diseño y la intensidad</p>
+        <ul class="mant">
+          <li><span>Cejas</span><span>desde 130 €</span></li>
+          <li><span>Eyeliner</span><span>desde 130 €</span></li>
+          <li><span>Labios</span><span>150 €</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="carta wrap" id="carta" aria-labelledby="carta-h">
+  <div class="grid carta-head">
+    <h2 class="h2" id="carta-h">Carta y precios</h2>
+    <p>Precios de su Booksy. Toca un tratamiento y se pone en tu calendario de arriba</p>
+  </div>
+  <div class="grid plates">
+    <div class="lam">
+      <div class="plate">
+        <img src="img/r4/c-cejas.webp" width="1200" height="1500" alt="Cejas trabajadas por Celeste, con inicio, arco y cola marcados" loading="lazy">
+        <svg class="tr" viewBox="0 0 1200 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="font-size:54px">
+          <line class="g" x1="560" y1="560" x2="1010" y2="-40"/>
+          <path class="s" pathLength="1" d="M932 60 C926 61 919 62 912 63 C905 64 899 66 892 68 C885 69 879 69 872 71 C865 73 858 75 852 78 C846 82 840 87 834 91 C829 96 826 102 821 107 C816 112 810 117 805 122 C800 127 795 132 790 138 C786 144 783 150 779 156 C775 162 771 169 766 175 C762 181 757 188 753 194 C749 200 747 206 744 212 C741 218 738 227 735 232 C731 237 725 238 721 243 C718 248 715 255 711 262 C707 269 703 275 699 282 C695 289 690 295 686 301 C681 307 677 312 674 318 C671 324 669 331 666 337 C663 343 659 347 655 353 C652 359 649 367 646 373 C642 379 636 382 634 388 C632 394 634 401 634 408 C634 415 636 423 635 428 C633 433 627 433 626 437 C625 442 629 450 629 456 C628 462 627 468 623 472 C620 475 609 474 608 478 C607 482 613 491 617 495 C621 499 627 496 632 500 C637 503 643 514 648 517 C653 519 657 515 662 515 C667 514 675 517 680 515 C685 513 686 507 689 503 C692 499 696 494 699 489 C702 484 704 478 706 472 C709 466 711 458 714 452 C717 447 721 444 724 439 C726 433 729 426 732 420 C734 414 736 407 739 401 C742 395 745 389 748 384 C751 378 753 373 755 367 C758 362 763 357 765 351 C768 345 769 338 771 332 C774 326 777 321 779 315 C782 309 785 304 788 298 C791 292 794 288 796 282 C799 276 800 268 803 262 C805 256 808 251 811 245 C814 240 817 234 820 228 C823 222 826 215 829 209 C832 203 834 197 837 191 C839 186 842 182 845 176 C848 171 850 165 854 159 C858 153 862 145 868 139 C873 133 879 127 885 121 C891 115 897 110 903 104 C909 99 916 93 923 89 C929 84 936 82 942 79 C948 75 958 70 960 67 C961 64 955 62 950 61 C945 60 938 60 932 60Z" style="transition-delay:0.00s"/>
+          <rect class="k" x="946" y="53" width="28" height="28"/>
+          <rect class="k" x="634" y="503" width="28" height="28"/>
+          <line class="h" x1="706" y1="259" x2="642" y2="377"/>
+          <circle class="hd" cx="706" cy="259" r="6.2"/><circle class="hd" cx="642" cy="377" r="6.2"/>
+          <rect class="k" x="660" y="304" width="28" height="28"/>
+          <line class="dm" x1="1032" y1="117" x2="720" y2="567"/>
+          <line class="dx" x1="974" y1="76" x2="1046" y2="126"/>
+          <line class="dm" x1="1024" y1="98" x2="1039" y2="135"/>
+          <line class="dx" x1="662" y1="526" x2="734" y2="576"/>
+          <line class="dm" x1="713" y1="548" x2="728" y2="586"/>
+    </svg>
+      </div>
+      <h3>Cejas <small>2 h 30</small></h3>
+      <button class="row" data-z="cejas"><span class="n">Microblading</span><span class="pr">desde 250 €</span></button>
+      <button class="row" data-z="cejas"><span class="n">Efecto polvo</span><span class="pr">desde 250 €</span></button>
+      <button class="row" data-z="cejas"><span class="n">Pelo a pelo</span><span class="pr">desde 250 €</span></button>
+    </div>
+    <div class="lam">
+      <div class="plate">
+        <img src="img/r4/c-labios.webp" width="1200" height="1413" alt="Labios micropigmentados por Celeste, con comisuras y contorno marcados" loading="lazy">
+        <svg class="tr" viewBox="0 0 1200 1413" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="font-size:54px">
+          <line class="g" x1="230" y1="1440" x2="980" y2="140"/>
+          <path class="s" pathLength="1" d="M313 1343 C320 1319 337 1266 354 1200 C371 1134 400 1017 415 950 C430 883 425 858 445 800 C465 742 498 667 535 600 C572 533 623 452 667 400 C711 348 758 317 800 290 C842 263 900 248 920 240" style="transition-delay:0.00s"/>
+          <line class="h" x1="294" y1="1408" x2="332" y2="1278"/>
+          <circle class="hd" cx="294" cy="1408" r="6.2"/><circle class="hd" cx="332" cy="1278" r="6.2"/>
+          <rect class="k" x="299" y="1329" width="28" height="28"/>
+          <line class="h" x1="858" y1="266" x2="982" y2="214"/>
+          <circle class="hd" cx="858" cy="266" r="6.2"/><circle class="hd" cx="982" cy="214" r="6.2"/>
+          <rect class="k" x="906" y="226" width="28" height="28"/>
+          <line class="h" x1="502" y1="659" x2="568" y2="541"/>
+          <circle class="hd" cx="502" cy="659" r="6.2"/><circle class="hd" cx="568" cy="541" r="6.2"/>
+          <rect class="k" x="521" y="586" width="28" height="28"/>
+          <path class="s" pathLength="1" d="M920 240 C933 270 988 343 1000 420 C1012 497 1014 608 995 700 C976 792 927 898 889 970 C851 1042 815 1084 768 1131 C721 1178 660 1219 606 1253 C552 1287 493 1318 444 1333 C395 1348 335 1341 313 1343" style="transition-delay:0.12s"/>
+          <line class="h" x1="920" y1="911" x2="858" y2="1029"/>
+          <circle class="hd" cx="920" cy="911" r="6.2"/><circle class="hd" cx="858" cy="1029" r="6.2"/>
+          <rect class="k" x="875" y="956" width="28" height="28"/>
+          <path class="s" pathLength="1" d="M920 240 C915 257 908 296 889 343 C870 390 842 454 808 525 C774 596 724 701 687 768 C650 835 620 868 586 929 C552 990 517 1070 485 1131 C453 1192 423 1258 394 1293 C365 1328 326 1335 313 1343" style="transition-delay:0.24s"/>
+          <line class="h" x1="619" y1="870" x2="553" y2="988"/>
+          <circle class="hd" cx="619" cy="870" r="6.2"/><circle class="hd" cx="553" cy="988" r="6.2"/>
+          <rect class="k" x="572" y="915" width="28" height="28"/>
+    </svg>
+      </div>
+      <h3>Labios <small>2 h 30</small></h3>
+      <button class="row" data-z="labios"><span class="n">Micropigmentación de labios</span><span class="pr">desde 250 €</span></button>
+    </div>
+    <div class="lam">
+      <div class="plate">
+        <img src="img/r4/c-ojos.webp" width="1200" height="1278" alt="Eyeliner micropigmentado por Celeste, con la línea de pestaña y la cola marcadas" loading="lazy">
+        <svg class="tr" viewBox="0 0 1200 1278" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="font-size:54px">
+          <line class="g" x1="560" y1="300" x2="190" y2="1278"/>
+          <path class="s" pathLength="1" d="M545 430 C530 461 502 548 485 605 C468 662 458 712 445 770 C432 828 421 896 405 950 C389 1004 369 1056 350 1095 C331 1134 306 1165 290 1185 C274 1205 248 1216 255 1214 C262 1212 307 1191 330 1170 C353 1149 372 1127 392 1090 C412 1053 432 1003 447 950 C462 897 473 828 485 770 C497 712 506 660 520 602 C534 544 568 449 572 420 C576 391 560 399 545 430Z" style="transition-delay:0.00s"/>
+          <rect class="k" x="531" y="416" width="28" height="28"/>
+          <rect class="k" x="241" y="1200" width="28" height="28"/>
+          <line class="h" x1="424" y1="885" x2="386" y2="1015"/>
+          <circle class="hd" cx="424" cy="885" r="6.2"/><circle class="hd" cx="386" cy="1015" r="6.2"/>
+          <rect class="k" x="391" y="936" width="28" height="28"/>
+          <line class="dm" x1="491" y1="398" x2="186" y2="1187"/>
+          <line class="dx" x1="544" y1="419" x2="476" y2="392"/>
+          <line class="dm" x1="511" y1="394" x2="471" y2="403"/>
+          <line class="dx" x1="239" y1="1208" x2="171" y2="1181"/>
+          <line class="dm" x1="206" y1="1183" x2="166" y2="1192"/>
+    </svg>
+      </div>
+      <h3>Ojos</h3>
+      <button class="row" data-z="eyeliner"><span class="n">Eyeliner <i>2 h</i></span><span class="pr">desde 250 €</span></button>
+      <button class="row" data-z="eyeliner-difuminado"><span class="n">Eyeliner difuminado <i>2 h 30</i></span><span class="pr">desde 260 €</span></button>
+      <button class="row" data-z="linea-inferior"><span class="n">Línea de pestaña inferior <i>1 h 30</i></span><span class="pr">desde 200 €</span></button>
+      <button class="row" data-z="eyeliner-doble"><span class="n">Superior e inferior <i>3 h</i></span><span class="pr">380 €</span></button>
+    </div>
+    <div class="lam-x">
+      <h3 class="sr">Corrección y láser</h3>
+      <div class="rows">
+        <div class="row"><span class="n">Eliminar una micro de cejas <i>40 min</i></span><span class="pr">90 €</span></div>
+        <div class="row"><span class="n">Eliminar un tatuaje con láser Q&#8209;Switched <i>30 min</i></span><span class="pr">desde 40 €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid voices wrap" aria-labelledby="voices-h">
+  <div class="plate">
+    <img src="img/r4/voces.webp" width="1600" height="1067" alt="Labios micropigmentados por Celeste, ya curados, cuatro meses después" loading="lazy">
+  </div>
+  <div class="voices-txt">
+    <h2 id="voices-h"><span>Lo que dicen al salir</span><a class="link" href="https://maps.app.goo.gl/?q=Celeste+Micropigmentaci%C3%B3n+Terrassa" target="_blank" rel="noopener">5,0 · 281 reseñas en Google</a></h2>
+    <p class="run"><b>Jessica R.</b> <q>…Desde el primer momento te explica todo con muchísimo detalle, te transmite confianza y hace que te sientas cómoda en todo momento…</q> <b>Nora C.</b> <q>…Su trato cariñoso, ver como hace su trabajo con tanta seguridad, y el resultado tan precioso!!!</q> <b>Alexandra R.</b> <q>…Me dejó las cejas perfectas y además hizo que la experiencia fuera muy agradable. Se nota cuando alguien trabaja con cariño y dedicación…</q></p>
+  </div>
+</section>
+
+<section class="visit" id="visita" aria-labelledby="visit-h">
+  <div class="grid visit-head">
+    <h2 class="addr" id="visit-h">Arquímedes 74</h2>
+    <ul class="hours" id="hours" aria-label="Horario">
+      <li data-d="2"><span>Martes</span><span>9:00–14:00 · 16:00–19:00</span></li>
+      <li data-d="3"><span>Miércoles</span><span>9:00–14:00 · 16:00–19:00</span></li>
+      <li data-d="4"><span>Jueves</span><span>9:00–14:00 · 16:00–19:00</span></li>
+      <li data-d="5"><span>Viernes</span><span>9:00–14:00 · 16:00–19:00</span></li>
+      <li data-d="6"><span>Sábado</span><span>9:00–14:00</span></li>
+      <li data-d="0"><span>Domingo y lunes</span><span>Cerrado</span></li>
+    </ul>
+  </div>
+  <div class="grid visit-grid">
+    <div class="plate">
+      <img src="img/r4/visita.webp" width="1600" height="696" alt="La pared de listones de la recepción con el neón de Celeste Micropigmentación" loading="lazy">
+    </div>
+    <div class="visit-info">
+      <p>Carrer d'Arquimedes 74, 08224 Terrassa. Teléfono y WhatsApp <a href="tel:+34632893819">632 89 38 19</a>. La valoración se pide por WhatsApp o en&nbsp;Booksy</p>
+      <a class="btn" href="https://wa.me/34632893819?text=Hola%20Celeste%2C%20quiero%20pedir%20la%20valoraci%C3%B3n%20gratuita." target="_blank" rel="noopener"><span class="roll"><span>Escribir a Celeste</span><span aria-hidden="true">Escribir a Celeste</span></span></a>
+      <div class="links">
+        <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Celeste%20Micropigmentaci%C3%B3n%20Carrer%20d%27Arquimedes%2074%20Terrassa" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="link" href="https://link.booksy.com/MicropigmentacionbyCeleste" target="_blank" rel="noopener">Booksy</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>Celeste Micropigmentación · Terrassa</span>
+  <span>Fotos de Celeste en @celeste.micro, en blanco y negro, salvo la de la sesión (foto de muestra). Las líneas son un ejemplo de su mapeo</span>
+</footer>
+
+<script>
+addEventListener('DOMContentLoaded', () => {
+  document.body.classList.remove('no-js'); document.body.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA = '34632893819';
+  const mq = matchMedia('(max-width:900px)');
+
+  // Cada trazo se dibuja cuando su foto entra: primero se mide, luego se pigmenta
+  const trs = [...document.querySelectorAll('.tr')];
+  if (reduce) trs.forEach(t => t.classList.add('drawn'));
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ setTimeout(() => e.target.classList.add('drawn'), 200); io.unobserve(e.target); } }), {rootMargin: '0px 0px -18% 0px'});
+    trs.forEach(t => io.observe(t));
+  }
+
+  // Precios reales de su Booksy (comprobados el 14/12/2026). desde = el precio lleva "+" en Booksy.
+  const Z = {
+    'cejas':              {name:'cejas', zona:'cejas', p:250, desde:true, dur:'2 h 30 · microblading, polvo o pelo a pelo', ret:[50], retDays:30, retName:'Retoque del mes', mant:130, mantDesde:true},
+    'labios':             {name:'labios', zona:'labios', p:250, desde:true, dur:'2 h 30', ret:[50,70], retDays:60, retName:'Retoque de labios', mant:150, mantDesde:false},
+    'eyeliner':           {name:'eyeliner', zona:'ojos', p:250, desde:true, dur:'2 h', ret:[50], retDays:30, retName:'Retoque eyeliner', mant:130, mantDesde:true},
+    'eyeliner-difuminado':{name:'eyeliner difuminado', zona:'ojos', p:260, desde:true, dur:'2 h 30', ret:[50], retDays:30, retName:'Retoque eyeliner', mant:130, mantDesde:true},
+    'linea-inferior':     {name:'línea de pestaña inferior', zona:'ojos', p:200, desde:true, dur:'1 h 30', ret:[50], retDays:30, retName:'Retoque eyeliner', mant:130, mantDesde:true},
+    'eyeliner-doble':     {name:'eyeliner superior e inferior', zona:'ojos', p:380, desde:false, dur:'3 h', ret:[50], retDays:30, retName:'Retoque eyeliner', mant:130, mantDesde:true}
+  };
+  const zona = document.getElementById('zona'), cuando = document.getElementById('cuando');
+  [['Cejas',['cejas']],['Labios',['labios']],['Ojos',['eyeliner','eyeliner-difuminado','linea-inferior','eyeliner-doble']]].forEach(([g,keys]) => {
+    const og = document.createElement('optgroup'); og.label = g;
+    keys.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = Z[k].name; og.appendChild(o); });
+    zona.appendChild(og);
+  });
+  zona.value = 'cejas';
+
+  const M = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const D = ['dom','lun','mar','mié','jue','vie','sáb'];
+  const fmt = d => `${D[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;
+  const fmtL = d => `${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]} ${d.getDate()} de ${['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][d.getMonth()]}`;
+  const fmtW = d => `${d.getDate()} ${M[d.getMonth()]}`;
+  const fmtY = d => `${M[d.getMonth()]} ${d.getFullYear()}`;
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const open = d => d.getDay() >= 2; // martes a sábado
+  function firstOpen(from){ let d = new Date(from); for (let i = 0; i < 14; i++){ if (open(d)) return d; d = addDays(d, 1); } return d; }
+  function startDate(v){
+    const t = new Date(); t.setHours(12,0,0,0);
+    if (v === 'jan'){ const y = t.getMonth() === 0 ? t.getFullYear() : t.getFullYear() + 1; return firstOpen(new Date(y, 0, 7, 12)); }
+    if (v === '0'){ return firstOpen(addDays(t, 1)); }
+    let d = addDays(t, 1); while (d.getDay() !== 2) d = addDays(d, 1); if ((d - t) / 864e5 < 4) d = addDays(d, 7); return d;
+  }
+  const eur = (n, desde) => (desde ? 'desde ' : '') + n + ' €';
+
+  const steps = document.getElementById('steps'), total = document.getElementById('total'), wa = document.getElementById('wa');
+  function render(){
+    const z = Z[zona.value], v0 = startDate(cuando.value), s = firstOpen(addDays(v0, 7)), r = addDays(s, z.retDays), m = addDays(s, 365);
+    const ret = z.ret.length > 1 ? `${z.ret[0]} o ${z.ret[1]} €` : `${z.ret[0]} €`;
+    const rows = [
+      [fmt(v0), 'Valoración', '20 min, para hablar y dibujar el diseño', 'gratis'],
+      [fmtW(s), 'Sesión de ' + z.name, z.dur, eur(z.p, z.desde)],
+      [fmtW(r), z.retName, 'con la piel ya curada', ret],
+      [fmtY(m), 'Mantenimiento anual', 'una vez al año', eur(z.mant, z.mantDesde)]
+    ];
+    steps.innerHTML = rows.map(([d, w, sm, p]) => `<li><span class="d">${d}</span><span class="w"><b>${w}</b><small>${sm}</small></span><span class="p">${p}</span></li>`).join('');
+    if (!reduce) steps.querySelectorAll('li').forEach((li, i) => { li.style.animationDelay = (i * 40) + 'ms'; li.classList.add('flash'); });
+    const lo = z.p + z.ret[0], hi = z.p + z.ret[z.ret.length - 1];
+    total.textContent = z.desde ? 'desde ' + lo + ' €' : (lo === hi ? lo : lo + '–' + hi) + ' €';
+    const cu = cuando.options[cuando.selectedIndex].text;
+    const msg = `Hola Celeste, he visto el calendario de tu web. Me interesa ${z.zona === 'ojos' ? z.name : 'la micropigmentación de ' + z.name} y me gustaría pedir la valoración gratuita ${cu} (por ejemplo el ${fmtL(v0)}). Me llamo `;
+    wa.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  }
+  // Cada hueco mide lo que su texto (la frase se lee seguida)
+  const mbox = document.createElement('span'); mbox.setAttribute('aria-hidden','true'); mbox.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;overflow:hidden'; const meter = document.createElement('span'); meter.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit'; mbox.appendChild(meter); const ask = document.querySelector('.ask'); ask.style.position = 'relative'; ask.appendChild(mbox);
+  const size = sel => { meter.textContent = sel.options[sel.selectedIndex].text; sel.style.width = (meter.getBoundingClientRect().width + 30) + 'px'; };
+  const sizeAll = () => { size(zona); size(cuando); };
+  zona.addEventListener('change', () => { size(zona); render(); }); cuando.addEventListener('change', () => { size(cuando); render(); });
+  document.fonts.ready.then(sizeAll); addEventListener('resize', sizeAll);
+  render();
+
+  // La carta rellena el calendario de arriba
+  document.querySelectorAll('.row[data-z]').forEach(b => b.addEventListener('click', () => {
+    zona.value = b.dataset.z; size(zona); render();
+    document.getElementById('planner').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  }));
+
+  // Horario: hoy marcado
+  const today = new Date().getDay();
+  document.querySelectorAll('#hours li').forEach(li => { const d = +li.dataset.d; if (d === today || (d === 0 && today === 1)) li.classList.add('today'); });
+
+  // Cabecera: el filete solo aparece al despegarse
+  const top = document.querySelector('.top');
+  addEventListener('scroll', () => top.classList.toggle('stuck', scrollY > 8), {passive: true});
+
+  // Mantenimiento: la misma ceja pelo a pelo, recién retocada y un año después
+  (function(){
+    const P = t => { // curva de la ceja: inicio (izq.), arco, cola (der.)
+      const a = [30, 210], b = [120, 130], c = [250, 96], d = [330, 150], u = 1 - t;
+      return [u*u*u*a[0] + 3*u*u*t*b[0] + 3*u*t*t*c[0] + t*t*t*d[0], u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]];
+    };
+    let out = '', seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 120; i++){
+      const t = i / 119, [x, y] = P(t), [x2, y2] = P(Math.min(1, t + .01));
+      const tan = Math.atan2(y2 - y, x2 - x), ang = tan - (1 - t) * 1.05 - .22 + (rnd() - .5) * .12;
+      const L = (30 - t * 18) * (.85 + rnd() * .3), off = (rnd() - .5) * (16 - t * 10);
+      const sx = x + off * Math.sin(tan), sy = y - off * Math.cos(tan) + 10 * (1 - t);
+      out += `<path class="h" d="M${sx.toFixed(1)} ${sy.toFixed(1)} q${(Math.cos(ang) * L * .5).toFixed(1)} ${(Math.sin(ang) * L * .5 - 3).toFixed(1)} ${(Math.cos(ang) * L).toFixed(1)} ${(Math.sin(ang) * L).toFixed(1)}"/>`;
+    }
+    document.getElementById('b30').innerHTML = out; document.getElementById('b365').innerHTML = out;
+  })();
+
+  // La regla de días: escala partida (antes · 0-60 · 335-365), como en un plano
+  const X = d => d < 0 ? 0.035 : d <= 60 ? 0.08 + d / 60 * 0.64 : d < 335 ? 0.72 + (d - 60) / 275 * 0.08 : 0.8 + (d - 335) / 30 * 0.2;
+  const svg = document.getElementById('ticks'), labs = document.getElementById('rlabels');
+  const ns = 'http://www.w3.org/2000/svg';
+  const css = getComputedStyle(document.documentElement);
+  const TK = ['--tick','--tick-mid','--tick-big'].map(v => parseFloat(css.getPropertyValue(v)));
+  function ticks(){
+    const W = svg.getBoundingClientRect().width, H = TK[2];
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.textContent = '';
+    const tick = (d, h, cls) => { const l = document.createElementNS(ns, 'line'); const x = X(d) * W; l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('y1', H - h); l.setAttribute('y2', H); if (cls) l.setAttribute('class', cls); svg.appendChild(l); };
+    const step = W < 600 ? 2 : 1;
+    for (let d = 0; d <= 60; d += step) tick(d, d % 10 === 0 ? TK[1] : TK[0], d % 10 === 0 ? '' : 'k');
+    for (let d = 336; d <= 365; d += step) tick(d, d % 10 === 0 ? TK[1] : TK[0], d % 10 === 0 ? '' : 'k');
+    [0, 30, 60, 365].forEach(d => tick(d, TK[2]));
+    tick(-7, TK[2]);
+  }
+  [[-7,'antes','stopl m-hide'],[0,'0','stopl m-hide'],[10,'10','minor'],[20,'20','minor'],[30,'30','stopl'],[40,'40','minor'],[50,'50','minor'],[60,'60','stopl'],[365,'365','stopl']].forEach(([d, t, c]) => {
+    const s = document.createElement('span'); s.className = 'r-lab ' + c; s.textContent = t; s.dataset.d = d; s.style.left = (X(d) * 100) + '%'; labs.appendChild(s);
+  });
+  ticks(); addEventListener('resize', ticks);
+
+  // El cursor recorre la regla mientras bajas por las cuatro citas
+  const cursor = document.getElementById('cursor'), curT = document.getElementById('cur-t');
+  const stopsEl = [...document.querySelectorAll('.stop')];
+  const days = stopsEl.map(s => +s.dataset.day);
+  const st = {d: -7};
+  const paint = () => {
+    const w = labs.getBoundingClientRect().width, d = st.d;
+    cursor.style.setProperty('--x', (X(d) * w) + 'px');
+    cursor.classList.toggle('flip', X(d) > .85);
+    labs.querySelectorAll('.r-lab').forEach(l => l.classList.toggle('under', Math.abs(X(+l.dataset.d) - X(d)) * w < 44));
+    curT.textContent = d < -0.5 ? (mq.matches ? 'antes' : 'valoración') : d < 0.5 ? (mq.matches ? 'día 0' : 'sesión') : 'día ' + Math.round(d);
+  };
+  let raf = 0;
+  function onScroll(){
+    raf = 0;
+    const mid = innerHeight * 0.5; let d = days[0];
+    for (let i = 0; i < stopsEl.length; i++){
+      const r = stopsEl[i].getBoundingClientRect();
+      if (r.top <= mid){ d = days[i]; const next = stopsEl[i + 1]; if (next){ const nt = next.getBoundingClientRect().top; const p = Math.min(1, Math.max(0, (mid - r.top) / (nt - r.top))); const k = Math.max(0, (p - .6) / .4); d = days[i] + (days[i + 1] - days[i]) * k; } }
+    }
+    if (reduce){ let best = days[0]; days.forEach(x => { if (x <= d + .01) best = x; }); d = best; }
+    st.d = d; paint();
+  }
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, {passive: true});
+  addEventListener('resize', onScroll);
+  onScroll();
+});
+</script>
+</body>
+</html>
